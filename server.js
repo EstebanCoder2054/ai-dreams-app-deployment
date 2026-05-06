@@ -12,12 +12,9 @@ const __dirname = dirname(__filename);
 
 const app = express();
 
-/*
-Challenge: 
-  1. Write code so the 'helmet' middleware below only runs in a 'production' environment.
-*/
-
-// app.use(helmet());
+if (process.env.NODE_ENV === 'production') {
+    app.use(helmet());
+  }
 
 const PORT = process.env.PORT || 3001;
  
